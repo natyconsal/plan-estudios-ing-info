@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ingeniería en Informática</title>
+  <style>
+    body { font-family: sans-serif; background: #e1d4e0; padding: 20px;color: hsl(302, 96%, 19%); }
+    h1{margin-top: 0;}
+    h2 { margin-top: 20px; }
+    .materia {
+      display: inline-block;
+      margin: 6px;
+      padding: 8px 12px;
+      border: 2px solid #ddaadb;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .materia:hover{
+      border: 2px solid #d270cf;
+      background: #fae7f9;
+    }
+    .materia.aprobada {
+      background-color: #c8e6c9;
+      border-color: #77a379;
+    }
+    .materia.inactiva {
+      cursor: not-allowed;
+      background-color: #fcf1fb;
+      color: #aca3ab;
+      border-color: #ccc;
+      pointer-events: none;
+      text-decoration: none !important;
+    }
+    .malla {
+      display: flex;
+      gap: 30px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .grupo {
+      min-width: 200px;
+      background: #f8f0f7;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .grupo h2 {
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>Ingeniería en Informática</h1>
+<p>Natalia Belen Consal - Inicio 2025</p>
+
+<div class="malla">
+  <div class="grupo">
+    <h2>CBC - 1er Año</h2>
+    <div class="materia" data-id="cbc-analisis">Análisis Matemático</div>
+    <div class="materia" data-id="cbc-algebra">Álgebra</div>
+    <div class="materia" data-id="cbc-fisica">Física</div>
+    <div class="materia" data-id="cbc-pc">Pensamiento Computacional</div>
+    <div class="materia" data-id="cbc-icse">Introducción al Conocimiento de la Sociedad y el Estado</div>
+    <div class="materia" data-id="cbc-ipc">Introducción al Pensamiento Científico</div>
+  </div>
+
+  <div class="grupo">
+    <h2>2do Año</h2>
+    <div class="materia" data-id="analisis2">Análisis Matemático II</div>
+    <div class="materia" data-id="programa">Fundamentos de Programación</div>
+    <div class="materia" data-id="software">Introducción al Desarrollo del Software</div>
+    <div class="materia" data-id="algebra">Álgebra Lineal</div>
+    <div class="materia" data-id="org-compu">Organización del Computador</div>
+    <div class="materia" data-id="algo1">Algoritmos y Estructuras de Datos</div>
+  </div>
+
+  <div class="grupo">
+    <h2>3er Año</h2>
+    <div class="materia" data-id="prob-esta">Probabilidad y Estadística</div>
+    <div class="materia" data-id="teo-algo">Teoría de Algoritmos</div>
+    <div class="materia" data-id="algo2">Sistemas Operativos</div>
+    <div class="materia" data-id="arq1">Paradigmas de Programación</div>
+    <div class="materia" data-id="datos">Base de Datos</div>
+    <div class="materia" data-id="numerica">Modelación Númerica</div>
+    <div class="materia" data-id="taller-prog">Taller de Programación</div>
+    <div class="materia" data-id="ing-soft1">Ingeniería de Software I</div>
+  </div>
+
+  <div class="grupo">
+    <h2>4to Año</h2>
+    <div class="materia" data-id="ciencia-datos">Ciencia de Datos</div>
+    <div class="materia" data-id="sist-info">Gestión del Desarrollo de Sistemas Informáticos</div>
+    <div class="materia" data-id="prog-concu">Programación Concurrente</div>
+    <div class="materia" data-id="redes">Redes</div>
+    <div class="materia" data-id="fisica2">Física para Informática</div>
+    <div class="materia" data-id="empresas1">Empresas de Base Tecnológica I</div>
+    <div class="materia" data-id="ing-soft2">Ingeniería de Software II</div>
+    <div class="materia" data-id="sist-distri1">Sistemas Distribuidos I</div>
+  </div>
+
+  <div class="grupo">
+    <h2>5to Año</h2>
+    <div class="materia" data-id="seg-info">Taller de Seguridad Informática</div>
+    <div class="materia" data-id="electiva1">Electiva I</div>
+    <div class="materia" data-id="tesis1">Tesis o Trabajo Profesional I</div>
+    <div class="materia" data-id="empresas2">Empresas de Base Tecnológica II</div>
+    <div class="materia" data-id="electiva2">Electiva II</div>
+    <div class="materia" data-id="tesis2">Tesis o Trabajo Profesional II</div>
+  </div>
+</div>
+<script>
+  const correlativas = {
+    "analisis2": ["cbc-analisis", "cbc-algebra", "cbc-pc", "cbc-fisica", "cbc-icse", "cbc-ipc"],
+    "programa": ["cbc-analisis", "cbc-algebra", "cbc-pc", "cbc-fisica", "cbc-icse", "cbc-ipc"],
+    "software": ["cbc-analisis", "cbc-algebra", "cbc-pc", "cbc-fisica", "cbc-icse", "cbc-ipc"],
+    "algebra": ["cbc-analisis", "cbc-algebra", "cbc-pc", "cbc-fisica", "cbc-icse", "cbc-ipc"],
+    "org-compu": ["programa", "software"],
+    "algo1": ["programa"],
+    "prob-esta": ["analisis2", "algebra"],
+    "teo-algo": ["software", "algo1"],
+    "algo2": ["org-compu"],
+    "arq1": ["algo1", "software"],
+    "datos": ["org-compu", "arq1"],
+    "numerica": ["analisis2", "algebra", "algo1"],
+    "taller-prog": ["org-compu", "arq1"],
+    "ing-soft1": ["arq1"],
+    "ciencia-datos": ["prob-esta", "datos", "numerica", "teo-algo"],
+    "sist-info": ["ing-soft1"],
+    "prog-concu": ["algo2", "taller-prog"],
+    "redes": ["algo2"],
+    "fisica2": ["ing-soft1", "prob-esta", "teo-algo", "algo2", "arq1", "datos", "numerica", "taller-prog"],
+    "empresas1": ["ing-soft1", "prob-esta", "teo-algo", "algo2", "arq1", "datos", "numerica", "taller-prog"],
+    "ing-soft2": ["ing-soft1", "datos", "taller-prog"],
+    "sist-distri1": ["prog-concu", "redes"],
+    "seg-info": ["redes"],
+    "tesis1": ["ciencia-datos", "sist-info", "prog-concu", "redes"],
+    "empresas2": ["empresas1"],
+    "tesis2": ["tesis1"],
+    "electiva1": ["tesis1"],
+    "electiva2": ["tesis1"]
+  };
+
+  const materias = document.querySelectorAll('.materia');
+  let estadoMateriasMemoria = {}
+
+   // 1. CARGAR DATOS DESDE PYTHON EN VEZ DE LOCALSTORAGE
+  async function inicializarMalla() {
+    try {
+      const respuesta = await fetch('/obtener-progreso');
+      estadoMateriasMemoria = await respuesta.json();
+      
+      // Aplicamos las clases visuales según lo que nos devolvió Python
+      materias.forEach(materia => {
+        const id = materia.dataset.id;
+        if (estadoMateriasMemoria[id] === true) {
+          materia.classList.add('aprobada');
+        }
+      });
+
+      actualizarEstadoMaterias();
+    } catch (error) {
+      console.error("Error al conectar con Python:", error);
+    }
+  }
+
+  // Verificá qué materias deben estar inactivas por correlativas
+  function actualizarEstadoMaterias() {
+    materias.forEach(materia => {
+      const id = materia.dataset.id;
+      const prereqs = correlativas[id] || [];
+      const cumplidas = prereqs.every(pr => localStorage.getItem(pr) === '1');
+
+      if (cumplidas) {
+        materia.classList.remove('inactiva');
+        materia.style.pointerEvents = 'auto';
+        materia.style.opacity = '1';
+      } else {
+        materia.classList.add('inactiva');
+        materia.classList.remove('aprobada');
+        if(estadoMateriasMemoria[id] === true) {
+          actutalizarEnServidor(id, false);
+        }
+      }
+    });
+  }
+
+    // 3. ENVIAR DATOS A PYTHON AL HACER CLIC
+  async function actualizarEnServidor(id, aprobadoEstado) {
+    estadoMateriasMemoria[id] = aprobadoEstado;
+    actualizarEstadoMaterias(); // Actualiza la UI de correlativas inmediatamente
+
+    // Hacemos un llamado silencioso al backend en Python para guardar el archivo JSON
+    await fetch('/actualizar-materia', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: id, aprobado: aprobadoEstado })
+    });
+  }
+
+  // Listener para los clics
+  materias.forEach(materia => {
+    materia.addEventListener('click', () => {
+      const id = materia.dataset.id;
+
+      if (!materia.classList.contains('inactiva')) {
+        const estaAprobada = materia.classList.contains('aprobada');
+        materia.classList.toggle('aprobada');
+
+        // Si ya estaba aprobada, ahora pasa a false (destildar), si no, a true.
+        actualizarEnServidor(id, !estaAprobada);
+      }
+    });
+  });
+
+  // Arrancamos el programa pidiéndole los datos a Python
+  inicializarMalla();
+</script>
+
+
+</body>
+</html>
